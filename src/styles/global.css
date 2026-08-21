@@ -1,0 +1,301 @@
+:root {
+  /* ========================================
+     RDAV — INFINITAMENTE MAIS
+     Efésios 3:20
+     ======================================== */
+
+  /* Paleta principal */
+  --primary: #322574;
+  --primary-light: #574e85;
+  --primary-dark: #020611;
+
+  /* Cor de destaque */
+  --cream: #e7dfc8;
+
+  /* Fundos */
+  --background: #ffffff;
+  --background-soft: #f7f5f1;
+
+  /* Textos */
+  --text: #020611;
+  --text-light: #666666;
+
+  /* Bordas */
+  --border: #e5e2dc;
+
+  /* Estados */
+  --success: #2e7d5b;
+  --danger: #b83b3b;
+
+  /* Layout */
+  --max-width: 1200px;
+
+  /* Bordas */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* Sombras */
+  --shadow-sm: 0 4px 15px rgba(2, 6, 17, 0.06);
+  --shadow-md: 0 10px 30px rgba(2, 6, 17, 0.1);
+}
+
+/* ========================================
+   RESET
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: var(--background);
+  color: var(--text);
+
+  min-height: 100vh;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+
+  margin: 0 auto;
+
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* ========================================
+   SEÇÕES
+   ======================================== */
+
+.section {
+  padding: 80px 0;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+
+  font-weight: 700;
+
+  text-align: center;
+
+  margin-bottom: 12px;
+
+  color: var(--text);
+}
+
+.section-subtitle {
+  color: var(--text-light);
+
+  text-align: center;
+
+  margin-bottom: 40px;
+
+  line-height: 1.6;
+}
+
+/* ========================================
+   BOTÕES
+   ======================================== */
+
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 14px 24px;
+
+  border-radius: var(--radius-md);
+
+  font-weight: 600;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+
+  color: var(--cream);
+
+  border: none;
+
+  padding: 13px 22px;
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+
+  color: var(--primary);
+
+  border: 1px solid var(--primary);
+
+  padding: 12px 20px;
+
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+
+  color: var(--cream);
+
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.card {
+  background: var(--background);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   GRID
+   ======================================== */
+
+.grid {
+  display: grid;
+
+  gap: 24px;
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .grid-4,
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    min-height: 46px;
+  }
+}
