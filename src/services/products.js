@@ -8,6 +8,8 @@ export const products = [
     id: 1,
     name: "Infinitamente Mais - Camisa",
     category: "Camisas",
+    campaign: "Infinitamente Mais",
+    featured: true,
     image: InfinitameteMais,
 
     variants: [
@@ -33,6 +35,8 @@ export const products = [
     id: 2,
     name: "Luz do Mundo - Camisa",
     category: "Camisas",
+    campaign: "Luz do Mundo",
+    featured: true,
     image: LuzDoMundo,
 
     variants: [
@@ -58,6 +62,8 @@ export const products = [
     id:3,
     name: "Livres - Camisa",
     category: "Camisas",
+    campaign: "Livres",
+    featured: true,
     image: Livres,
 
     variants: [
@@ -82,6 +88,8 @@ export const products = [
     id:4,
     name: "Volta - Camisa",
     category: "Camisas",
+    campaign: "Volta",
+    featured: true,
     image: Volta,
 
     variants: [

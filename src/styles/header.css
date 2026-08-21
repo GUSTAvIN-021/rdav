@@ -1,11 +1,123 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 
   background: rgba(255, 255, 255, 0.95);
 
   backdrop-filter: blur(12px);
 
   border-bottom: 1px solid var(--border);
+
+  transition: all 0.2s ease;
+}
+
+.header-content {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  min-height: 80px;
+}
+
+.logo {
+  font-size: 1.8rem;
+
+  font-weight: 800;
+
+  color: var(--primary);
+
+  letter-spacing: -0.04em;
+
+  transition: 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+.nav {
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+}
+
+.nav a {
+  font-weight: 500;
+
+  color: var(--text);
+
+  transition: 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+.cart-button {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.cart-badge {
+  position: absolute;
+
+  top: -8px;
+
+  right: -10px;
+
+  min-width: 20px;
+
+  height: 20px;
+
+  padding: 0 6px;
+
+  border-radius: 999px;
+
+  background: var(--primary);
+
+  color: white;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.login-btn {
+  padding-inline: 18px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .header-content {
+    min-height: 70px;
+  }
+
+  .nav {
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .login-btn {
+    display: none;
+  }
 }

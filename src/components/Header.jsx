@@ -2,45 +2,43 @@ import { ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "../contexts/CartContext";
 
+import "../styles/header.css";
+
 export default function Header() {
   const { totalItems } = useCart();
 
   return (
-    <header
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        padding: "20px 40px",
-        borderBottom: "1px solid #eee"
-      }}
-    >
-      <Link to="/">
-        <h2>RDAV</h2>
-      </Link>
+    <header className="header">
+      <div className="container header-content">
+        <Link to="/" className="logo">
+          RDAV
+        </Link>
 
-      <nav
-        style={{
-          display: "flex",
-          gap: "20px",
-          alignItems: "center"
-        }}
-      >
-        <Link to="/">Início</Link>
-        <Link to="/loja">Loja</Link>
+        <nav className="nav">
+          <Link to="/">Início</Link>
 
-        <Link to="/carrinho">
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "5px"
-            }}
+          <Link to="/loja">
+            Loja
+          </Link>
+
+          <Link
+            to="/carrinho"
+            className="cart-button"
           >
             <ShoppingCart size={22} />
-            <span>{totalItems}</span>
-          </div>
-        </Link>
-      </nav>
+
+            {totalItems > 0 && (
+              <span className="cart-badge">
+                {totalItems}
+              </span>
+            )}
+          </Link>
+
+          <button className="btn btn-primary login-btn">
+            Entrar
+          </button>
+        </nav>
+      </div>
     </header>
   );
 }

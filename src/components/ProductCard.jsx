@@ -11,20 +11,23 @@ export default function ProductCard({ product }) {
     0;
 
   function handleProductAction() {
-    // Produtos com variações precisam
-    // passar pela página do produto
     if (product.variants) {
       navigate(`/produto/${product.id}`);
       return;
     }
 
-    // Produtos sem variações podem
-    // ser adicionados diretamente
     addToCart(product);
   }
 
   return (
     <div className="card product-card">
+
+      {product.campaign && (
+        <div className="product-badge">
+          {product.campaign}
+        </div>
+      )}
+
       <Link to={`/produto/${product.id}`}>
         <img
           src={product.image}
@@ -34,6 +37,7 @@ export default function ProductCard({ product }) {
       </Link>
 
       <div className="product-content">
+
         <span className="product-category">
           {product.category}
         </span>
@@ -46,13 +50,14 @@ export default function ProductCard({ product }) {
 
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-primary product-button"
           onClick={handleProductAction}
         >
           {product.variants
             ? "Ver opções"
             : "Adicionar ao carrinho"}
         </button>
+
       </div>
     </div>
   );
