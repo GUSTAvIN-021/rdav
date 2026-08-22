@@ -31,7 +31,7 @@ export default function PedidoSucesso() {
   } = state;
 
   const whatsappNumber =
-    "5521997378817"; // trocar depois por configuração
+    "5521967609271"; // trocar depois por configuração
 
   const message = `
 Olá!
