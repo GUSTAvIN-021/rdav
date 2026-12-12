@@ -3,140 +3,65 @@ import { Link, useLocation } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
+import { variantLabel } from "../contexts/CartContext";
+import { buildWhatsappUrl, getLastOrder } from "../services/orderService";
+import { formatPrice } from "../config";
+
 export default function PedidoSucesso() {
   const { state } = useLocation();
+  // Se a página for recarregada, recupera o último pedido salvo
+  const order = state || getLastOrder();
 
-  if (!state) {
+  if (!order) {
     return (
       <>
         <Header />
-
         <section className="section">
-          <div className="container">
+          <div className="container empty-state">
             <h1>Pedido não encontrado.</h1>
+            <Link to="/loja" className="btn btn-primary">Ir para a loja</Link>
           </div>
         </section>
-
         <Footer />
       </>
     );
   }
-
-  const {
-    orderNumber,
-    nome,
-    whatsapp,
-    cart,
-    totalPrice,
-  } = state;
-
-  const whatsappNumber =
-    "5521967609271"; // trocar depois por configuração
-
-  const message = `
-Olá!
-
-Gostaria de confirmar meu pedido no RDAV.
-
-Pedido: ${orderNumber}
-
-${cart
-  .map(
-    (item) =>
-      `• ${item.quantity}x ${item.name}`
-  )
-  .join("\n")}
-
-Total: R$ ${totalPrice.toFixed(2)}
-
-Nome: ${nome}
-WhatsApp: ${whatsapp}
-`;
-
-  const whatsappUrl =
-    `https://wa.me/${whatsappNumber}?text=` +
-    encodeURIComponent(message);
 
   return (
     <>
       <Header />
 
       <section className="section">
-        <div
-          className="container"
-          style={{
-            maxWidth: "700px",
-          }}
-        >
-          <h1
-            style={{
-              textAlign: "center",
-              marginBottom: "20px",
-            }}
-          >
-            🎉 Pedido Recebido!
-          </h1>
+        <div className="container" style={{ maxWidth: 700 }}>
+          <h1 style={{ textAlign: "center", marginBottom: 10 }}>🎉 Quase lá!</h1>
+          <p className="success-hint">
+            Seu pedido ainda <strong>não foi enviado</strong>. Toque no botão abaixo
+            para confirmar pelo WhatsApp.
+          </p>
 
-          <div
-            className="card"
-            style={{
-              padding: "30px",
-            }}
-          >
-            <h2>
-              Pedido #{orderNumber}
-            </h2>
+          <div className="card" style={{ padding: 30 }}>
+            <h2>Pedido #{order.orderNumber}</h2>
 
-            <br />
+            <p style={{ marginTop: 15 }}><strong>Nome:</strong> {order.nome}</p>
+            <p><strong>WhatsApp:</strong> {order.whatsapp}</p>
+            {order.observacao && <p><strong>Observações:</strong> {order.observacao}</p>}
 
-            <p>
-              <strong>Nome:</strong>{" "}
-              {nome}
-            </p>
-
-            <p>
-              <strong>WhatsApp:</strong>{" "}
-              {whatsapp}
-            </p>
-
-            <br />
-
-            <h3>Produtos</h3>
-
-            {cart.map((item) => (
-              <p key={item.id}>
-                {item.quantity}x{" "}
-                {item.name}
+            <h3 style={{ marginTop: 20 }}>Produtos</h3>
+            {order.cart.map((item) => (
+              <p key={item.cartKey}>
+                {item.quantity}x {item.name}
+                {variantLabel(item) && ` (${variantLabel(item)})`} — {formatPrice(item.price * item.quantity)}
               </p>
             ))}
 
-            <br />
+            <h3 style={{ marginTop: 20 }}>Total: {formatPrice(order.totalPrice)}</h3>
 
-            <h3>
-              Total: R${" "}
-              {totalPrice.toFixed(2)}
-            </h3>
-
-            <br />
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary"
-            >
-              Confirmar pelo WhatsApp
-            </a>
-
-            <br />
-            <br />
-
-            <Link
-              to="/"
-              className="btn btn-secondary"
-            >
-              Voltar para a Loja
-            </Link>
+            <div className="success-actions">
+              <a href={buildWhatsappUrl(order)} target="_blank" rel="noreferrer" className="btn btn-primary">
+                Confirmar pelo WhatsApp
+              </a>
+              <Link to="/" className="btn btn-secondary">Voltar para a Loja</Link>
+            </div>
           </div>
         </div>
       </section>

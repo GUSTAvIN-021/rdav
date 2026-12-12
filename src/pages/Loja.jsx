@@ -9,10 +9,17 @@ import { products } from "../services/products";
 export default function Loja() {
   const [search, setSearch] = useState("");
 
+  const normalize = (text) =>
+    (text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+  const term = normalize(search);
   const filteredProducts = products.filter((product) =>
-    product.name
-      .toLowerCase()
-      .includes(search.toLowerCase())
+    [product.name, product.category, product.campaign].some((field) =>
+      normalize(field).includes(term)
+    )
   );
 
   return (
@@ -44,6 +51,12 @@ export default function Loja() {
               />
             ))}
           </div>
+
+          {filteredProducts.length === 0 && (
+            <p className="empty-state">
+              Nenhum produto encontrado.
+            </p>
+          )}
         </div>
       </section>
 
