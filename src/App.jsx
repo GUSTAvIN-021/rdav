@@ -6,6 +6,7 @@ import Produto from "./pages/Produto";
 import Carrinho from "./pages/Carrinho";
 import Checkout from "./pages/Checkout";
 import PedidoSucesso from "./pages/PedidoSucesso";
+import Admin from "./pages/Admin";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Route path="/carrinho" element={<Carrinho />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/pedido-sucesso" element={<PedidoSucesso />} />
+      <Route path="/admin" element={<Admin />} />
     </Routes>
   );
 }

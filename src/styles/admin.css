@@ -1,0 +1,32 @@
+.admin-login { max-width: 420px; margin: 0 auto; }
+.admin-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.admin-top .section-title { margin: 0; }
+.admin-user { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.admin-user small { color: var(--text-light); }
+.admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 30px 0; }
+.admin-stats .card { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.admin-stats span { color: var(--text-light); font-size: 0.9rem; }
+.admin-stats strong { font-size: 1.4rem; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.admin-filters { display: flex; gap: 12px; margin-bottom: 20px; }
+.admin-filters .search-input { flex: 1; margin: 0; }
+.admin select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: white; font: inherit; }
+.admin-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.admin-order { padding: 20px; display: flex; flex-direction: column; gap: 10px; border-left: 6px solid var(--primary); border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.admin-order.status-pago { border-left-color: #2e86de; }
+.admin-order.status-entregue { border-left-color: #27ae60; opacity: 0.8; }
+.admin-order.status-cancelado { border-left-color: #999; opacity: 0.6; }
+.admin-order-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.admin-order-head small { display: block; color: var(--text-light); }
+.admin-order ul { padding-left: 18px; margin: 0; }
+.admin-order a { color: var(--primary); text-decoration: underline; }
+.admin-obs { color: var(--text-light); font-style: italic; }
+.admin-table-wrap { padding: 0; overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th, .admin-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+.admin-table tfoot td { border-bottom: 0; }
+@media (max-width: 768px) {
+  .admin-stats { grid-template-columns: repeat(2, 1fr); }
+  .admin-filters { flex-direction: column; }
+  .admin-orders { grid-template-columns: 1fr; }
+}
