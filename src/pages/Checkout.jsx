@@ -23,8 +23,9 @@ export default function Checkout() {
   const [whatsapp, setWhatsapp] = useState("");
   const [observacao, setObservacao] = useState("");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (nome.trim().split(/\s+/).length < 2) {
@@ -36,7 +37,8 @@ export default function Checkout() {
       return;
     }
 
-    const order = createOrder({
+    setSending(true);
+    const order = await createOrder({
       nome: nome.trim(),
       whatsapp,
       observacao: observacao.trim(),
@@ -88,7 +90,9 @@ export default function Checkout() {
 
                 {error && <p className="form-error">{error}</p>}
 
-                <button type="submit" className="btn btn-primary">Enviar Pedido</button>
+                <button type="submit" className="btn btn-primary" disabled={sending}>
+                  {sending ? "Enviando..." : "Enviar Pedido"}
+                </button>
               </form>
 
               <div className="card checkout-summary">
