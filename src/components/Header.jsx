@@ -33,10 +33,6 @@ export default function Header() {
               </span>
             )}
           </Link>
-
-          <button className="btn btn-primary login-btn">
-            Entrar
-          </button>
         </nav>
       </div>
     </header>

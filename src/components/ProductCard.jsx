@@ -1,14 +1,16 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../contexts/CartContext";
+import { formatPrice } from "../config";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
-  const displayPrice =
-    product.price ||
-    product.variants?.[0]?.price ||
-    0;
+  const prices = product.variants
+    ? product.variants.map((v) => v.price)
+    : [product.price || 0];
+  const displayPrice = Math.min(...prices);
+  const hasRange = new Set(prices).size > 1;
 
   function handleProductAction() {
     if (product.variants) {
@@ -33,6 +35,7 @@ export default function ProductCard({ product }) {
           src={product.image}
           alt={product.name}
           className="product-image"
+          loading="lazy"
         />
       </Link>
 
@@ -45,7 +48,8 @@ export default function ProductCard({ product }) {
         <h3>{product.name}</h3>
 
         <p className="product-price">
-          R$ {displayPrice.toFixed(2)}
+          {hasRange && "A partir de "}
+          {formatPrice(displayPrice)}
         </p>
 
         <button

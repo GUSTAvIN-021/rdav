@@ -1,26 +1,58 @@
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 40px;
+  align-items: start;
+}
+
 .checkout-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+.checkout-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
 .checkout-form input,
 .checkout-form textarea {
   padding: 14px;
-
   border: 1px solid var(--border);
-
   border-radius: 12px;
-
   font-size: 1rem;
+  font-weight: 400;
+  font-family: inherit;
 }
 
 .checkout-form textarea {
   resize: vertical;
 }
 
+.checkout-summary {
+  padding: 25px;
+}
+
+.checkout-summary h2 {
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.checkout-summary hr {
+  margin: 20px 0;
+}
+
 @media (max-width: 900px) {
-  .container > div {
-    grid-template-columns: 1fr !important;
+  .checkout-layout {
+    grid-template-columns: 1fr;
   }
 }
